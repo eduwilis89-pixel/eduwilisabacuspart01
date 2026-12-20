@@ -173,6 +173,50 @@
       font-variant-numeric: tabular-nums;
     }
 
+    .bg-brand-float {
+      position: absolute;
+      bottom: -18%;
+      opacity: 0;
+      pointer-events: none;
+      animation: brandFloatDrift var(--dur, 26s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .bg-logo-float {
+      width: var(--w, 150px);
+      height: auto;
+      display: block;
+    }
+
+    .bg-penguin-float {
+      width: var(--size, 68px);
+      height: var(--size, 68px);
+      overflow: hidden;
+      border-radius: 50%;
+    }
+
+    .bg-penguin-float img {
+      width: 300%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+    }
+
+    @keyframes brandFloatDrift {
+      0% {
+        transform: translateY(0) translateX(0) rotate(var(--rot0, -8deg)) scale(0.9);
+        opacity: 0;
+      }
+      12% { opacity: var(--peak, 0.16); }
+      85% { opacity: var(--peak, 0.14); }
+      100% {
+        transform: translateY(-124vh) translateX(var(--drift, 28px)) rotate(var(--rot1, 10deg)) scale(1.06);
+        opacity: 0;
+      }
+    }
+
     @keyframes particleDrift {
       0% {
         transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
@@ -187,8 +231,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .bg-orb, .bg-particle { animation: none !important; }
+      .bg-orb, .bg-particle, .bg-brand-float { animation: none !important; }
       .bg-particle { opacity: 0.35; bottom: auto; top: var(--static-top, 50%); }
+      .bg-brand-float { opacity: 0.14; bottom: auto; top: var(--static-top, 50%); }
     }
 
     /* --- HUD / TOP BAR --- */
@@ -855,14 +900,31 @@
     <div class="bg-orb bg-orb-3"></div>
     <div class="bg-grid"></div>
     <div class="bg-particles">
-      <span class="bg-particle" style="left: 6%;  font-size: 1.5rem; --dur: 21s; --delay: -2s;  --drift: 22px;  --rot: 24deg;  --static-top: 22%;">◆</span>
-      <span class="bg-particle" style="left: 16%; font-size: 1.8rem; --dur: 25s; --delay: -11s; --drift: -18px; --rot: -20deg; --static-top: 68%;">1</span>
-      <span class="bg-particle" style="left: 28%; font-size: 1.4rem; --dur: 19s; --delay: -5s;  --drift: 28px;  --rot: 18deg;  --static-top: 40%;">5</span>
-      <span class="bg-particle" style="left: 42%; font-size: 1.8rem; --dur: 24s; --delay: -16s; --drift: -24px; --rot: -26deg; --static-top: 78%;">◇</span>
-      <span class="bg-particle" style="left: 56%; font-size: 1.6rem; --dur: 22s; --delay: -8s;  --drift: 16px;  --rot: 15deg;  --static-top: 18%;">10</span>
-      <span class="bg-particle" style="left: 68%; font-size: 1.5rem; --dur: 20s; --delay: -4s;  --drift: 26px;  --rot: 30deg;  --static-top: 32%;">◆</span>
-      <span class="bg-particle" style="left: 80%; font-size: 1.5rem; --dur: 25s; --delay: -13s; --drift: -15px; --rot: -22deg; --static-top: 74%;">100</span>
-      <span class="bg-particle" style="left: 91%; font-size: 1.7rem; --dur: 27s; --delay: -15s; --drift: -26px; --rot: -16deg; --static-top: 52%;">1K</span>
+      <span class="bg-particle" style="left: 4%;  font-size: 1.5rem; --dur: 19s; --delay: -2s;  --drift: 22px;  --rot: 24deg;  --static-top: 22%;">◆</span>
+      <span class="bg-particle" style="left: 12%; font-size: 1.9rem; --dur: 23s; --delay: -11s; --drift: -18px; --rot: -20deg; --static-top: 68%;">1</span>
+      <span class="bg-particle" style="left: 22%; font-size: 1.5rem; --dur: 17s; --delay: -5s;  --drift: 28px;  --rot: 18deg;  --static-top: 40%;">5</span>
+      <span class="bg-particle" style="left: 31%; font-size: 1.8rem; --dur: 21s; --delay: -14s; --drift: -24px; --rot: -26deg; --static-top: 78%;">◇</span>
+      <span class="bg-particle" style="left: 40%; font-size: 1.6rem; --dur: 20s; --delay: -8s;  --drift: 16px;  --rot: 15deg;  --static-top: 18%;">10</span>
+      <span class="bg-particle" style="left: 49%; font-size: 1.7rem; --dur: 18s; --delay: -16s; --drift: 20px;  --rot: -18deg; --static-top: 52%;">+</span>
+      <span class="bg-particle" style="left: 58%; font-size: 1.5rem; --dur: 19s; --delay: -4s;  --drift: 26px;  --rot: 30deg;  --static-top: 32%;">◆</span>
+      <span class="bg-particle" style="left: 67%; font-size: 1.6rem; --dur: 22s; --delay: -12s; --drift: -16px; --rot: 22deg;  --static-top: 84%;">100</span>
+      <span class="bg-particle" style="left: 77%; font-size: 1.8rem; --dur: 24s; --delay: -19s; --drift: -20px; --rot: -24deg; --static-top: 28%;">◇</span>
+      <span class="bg-particle" style="left: 86%; font-size: 1.6rem; --dur: 21s; --delay: -7s;  --drift: 18px;  --rot: 16deg;  --static-top: 62%;">1K</span>
+      <span class="bg-particle" style="left: 94%; font-size: 1.5rem; --dur: 25s; --delay: -15s; --drift: -26px; --rot: -16deg; --static-top: 46%;">◆</span>
+      <!-- Floating Eduwilis Abacus Logos (5) -->
+      <img class="bg-brand-float bg-logo-float" data-brand-src="logo" alt="" style="left: 3%;  --w: 150px; --dur: 24s; --delay: -3s;  --drift: 26px;  --rot0: -7deg; --rot1: 8deg;  --peak: 0.22; --static-top: 16%;" />
+      <img class="bg-brand-float bg-logo-float" data-brand-src="logo" alt="" style="left: 26%; --w: 132px; --dur: 28s; --delay: -14s; --drift: -22px; --rot0: 6deg;  --rot1: -7deg; --peak: 0.20; --static-top: 72%;" />
+      <img class="bg-brand-float bg-logo-float" data-brand-src="logo" alt="" style="left: 50%; --w: 145px; --dur: 26s; --delay: -22s; --drift: 20px;  --rot0: -6deg; --rot1: 9deg;  --peak: 0.20; --static-top: 34%;" />
+      <img class="bg-brand-float bg-logo-float" data-brand-src="logo" alt="" style="left: 72%; --w: 138px; --dur: 29s; --delay: -9s;  --drift: -24px; --rot0: 7deg;  --rot1: -8deg; --peak: 0.22; --static-top: 64%;" />
+      <img class="bg-brand-float bg-logo-float" data-brand-src="logo" alt="" style="left: 84%; --w: 124px; --dur: 25s; --delay: -18s; --drift: -18px; --rot0: -8deg; --rot1: 6deg;  --peak: 0.19; --static-top: 22%;" />
+      <!-- Floating Penguins (7) -->
+      <div class="bg-brand-float bg-penguin-float" style="left: 8%;  --size: 62px; --dur: 20s; --delay: -11s; --drift: 24px;  --rot0: -12deg; --rot1: 12deg; --peak: 0.28; --static-top: 56%;"><img data-brand-src="logo" alt="" /></div>
+      <div class="bg-brand-float bg-penguin-float" style="left: 19%; --size: 72px; --dur: 23s; --delay: -2s;  --drift: -20px; --rot0: 10deg;  --rot1: -10deg;--peak: 0.26; --static-top: 30%;"><img data-brand-src="logo" alt="" /></div>
+      <div class="bg-brand-float bg-penguin-float" style="left: 36%; --size: 56px; --dur: 19s; --delay: -16s; --drift: 22px;  --rot0: -8deg;  --rot1: 11deg; --peak: 0.25; --static-top: 80%;"><img data-brand-src="logo" alt="" /></div>
+      <div class="bg-brand-float bg-penguin-float" style="left: 48%; --size: 68px; --dur: 24s; --delay: -7s;  --drift: -18px; --rot0: 9deg;   --rot1: -12deg;--peak: 0.27; --static-top: 24%;"><img data-brand-src="logo" alt="" /></div>
+      <div class="bg-brand-float bg-penguin-float" style="left: 63%; --size: 60px; --dur: 21s; --delay: -19s; --drift: 20px;  --rot0: -10deg; --rot1: 9deg;  --peak: 0.26; --static-top: 48%;"><img data-brand-src="logo" alt="" /></div>
+      <div class="bg-brand-float bg-penguin-float" style="left: 78%; --size: 76px; --dur: 25s; --delay: -5s;  --drift: -22px; --rot0: 8deg;   --rot1: -11deg;--peak: 0.28; --static-top: 70%;"><img data-brand-src="logo" alt="" /></div>
+      <div class="bg-brand-float bg-penguin-float" style="left: 91%; --size: 64px; --dur: 22s; --delay: -13s; --drift: -16px; --rot0: -9deg;  --rot1: 10deg; --peak: 0.26; --static-top: 38%;"><img data-brand-src="logo" alt="" /></div>
     </div>
   </div>
 
@@ -1631,7 +1693,7 @@
           }, startDelayMs + idx * stepIntervalMs);
           this.hintTimeouts.push(t);
         });
- 
+
         const settleT = setTimeout(() => {
           this.ghostPrevValue = this.ghostValue;
           this.syncGhostBeadPositions(false);
@@ -1646,6 +1708,12 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const headerLogo = document.querySelector('.brand-logo-header');
+      if (headerLogo && headerLogo.src) {
+        document.querySelectorAll('img[data-brand-src="logo"]').forEach(img => {
+          img.src = headerLogo.src;
+        });
+      }
       window.app = new SorobanPart01();
     });
   </script>
