@@ -300,33 +300,83 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .range-pill {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .range-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
       color: var(--text-muted);
+    }
+
+    .range-select {
+      background: var(--bg-card);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      color: var(--text-main);
       padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 0.8rem;
+      border-radius: 10px;
+      font-size: 0.84rem;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.16s ease;
+      outline: none;
       font-variant-numeric: tabular-nums;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    .range-pill:hover {
-      color: var(--text-main);
-      border-color: rgba(245, 158, 11, 0.45);
+    .range-select option {
+      background: #1e2330;
+      color: #f3f4f6;
+      font-weight: 700;
     }
 
-    .range-pill.selected {
-      background: var(--accent);
-      color: #111827;
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    .manual-input-wrap {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      animation: popStep 0.2s ease;
+    }
+
+    .manual-input-wrap.visible {
+      display: inline-flex;
+    }
+
+    .manual-input {
+      width: 118px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      color: #ffffff;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      outline: none;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .manual-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-set-manual {
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-set-manual:active {
+      transform: scale(0.95);
     }
 
     .prompt-caption {
@@ -798,10 +848,24 @@
 
   <!-- LEARNING PROMPT & RANGE SELECTOR -->
   <section class="prompt-area">
-    <div class="range-bar" id="rangeSelector" role="group" aria-label="Number Range">
-      <button class="range-pill selected" data-range="1-99">1 – 99</button>
-      <button class="range-pill" data-range="100-999">100 – 999</button>
-      <button class="range-pill" data-range="1000-9999">1,000 – 9,999</button>
+    <div class="range-bar" id="rangeSelector">
+      <label class="range-label" for="rangeSelect">Range:</label>
+      <select class="range-select" id="rangeSelect" aria-label="Number Range">
+        <option value="1-9" selected>1 – 9</option>
+        <option value="10-49">10 – 49</option>
+        <option value="50-99">50 – 99</option>
+        <option value="100-499">100 – 499</option>
+        <option value="500-999">500 – 999</option>
+        <option value="1000-4999">1,000 – 4,999</option>
+        <option value="5000-9999">5,000 – 9,999</option>
+        <option value="10000-49999">10,000 – 49,999</option>
+        <option value="50000-99000">50,000 – 99,000</option>
+        <option value="manual">✏️ Manual Input</option>
+      </select>
+      <div class="manual-input-wrap" id="manualInputWrap">
+        <input type="number" class="manual-input" id="manualNumInput" min="1" max="99999" inputmode="numeric" placeholder="1 – 99,999" />
+        <button type="button" class="btn-set-manual" id="btnSetManual">Set</button>
+      </div>
     </div>
 
     <div class="prompt-caption" id="promptCaption">SLIDE THE BEADS TO BUILD THIS NUMBER:</div>
@@ -939,11 +1003,17 @@
 
         // Ranges
         this.ranges = {
-          '1-99': { min: 1, max: 99 },
-          '100-999': { min: 100, max: 999 },
-          '1000-9999': { min: 1000, max: 9999 }
+          '1-9': { min: 1, max: 9 },
+          '10-49': { min: 10, max: 49 },
+          '50-99': { min: 50, max: 99 },
+          '100-499': { min: 100, max: 499 },
+          '500-999': { min: 500, max: 999 },
+          '1000-4999': { min: 1000, max: 4999 },
+          '5000-9999': { min: 5000, max: 9999 },
+          '10000-49999': { min: 10000, max: 49999 },
+          '50000-99000': { min: 50000, max: 99000 }
         };
-        this.currentRange = '1-99';
+        this.currentRange = '1-9';
 
         // Learning State
         this.score = 0;
@@ -1062,12 +1132,11 @@
       }
 
       formatPlaceLabel(rodIndex) {
-        const labels = ['1', '10', '100', '1K', '10K'];
-        return labels[rodIndex] || `${Math.pow(10, rodIndex)}`;
+        return Math.pow(10, rodIndex).toLocaleString('en-US');
       }
 
       formatPlaceCode(rodIndex) {
-        const codes = ['O', 'H', 'Th', 'TTh', 'HTh'];
+        const codes = ['O', 'T', 'H', 'Th', 'TTh'];
         return codes[rodIndex] || '';
       }
 
@@ -1225,11 +1294,12 @@
           }
         });
 
-        // Update per-rod digit indicators and total readout
+        // Update per-rod place value indicators and total readout
         this.digitsEl.querySelectorAll('.rod-digit-item').forEach(el => {
           const r = parseInt(el.dataset.rod, 10);
           const d = (this.rods[r].heaven ? 5 : 0) + this.rods[r].earth;
-          el.textContent = d;
+          const placeVal = d * Math.pow(10, r);
+          el.textContent = placeVal.toLocaleString('en-US');
           el.classList.toggle('nonzero', d > 0);
         });
 
